@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>클로드 안에서 지피티+제미나이 쓰는법</title>
+<meta name="description" content="클로드가 GPT·제미나이한테 대신 시키게 만드는 프롬프트와 크롬 연결 방법">
+<meta property="og:title" content="클로드 안에서 지피티+제미나이 쓰는법">
+<meta property="og:description" content="클로드가 GPT·제미나이한테 대신 시키게 만드는 프롬프트와 크롬 연결 방법">
+<meta property="og:url" content="https://joony1478-cloud.github.io/ai.magician/scrolls/claude-ai-team-lead/">
+<meta property="og:image" content="https://joony1478-cloud.github.io/ai.magician/scrolls/claude-ai-team-lead/cover.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-4Regular.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-6SemiBold.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2) format("woff2")}
+:root{--paper:#fff;--card:#fff;--ink:#1f1f1f;--sub:#5f5e5a;--dim:#8e8d88;--line:#dcd9cf;--box:#efede6;--stamp:#f2e15b;--grid:rgba(31,31,31,.045)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:Paperlogy,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--paper)}
+::selection{background:var(--stamp)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+a{color:var(--ink);text-underline-offset:3px}
+main{max-width:520px;margin:0 auto;padding:16px 16px calc(56px + env(safe-area-inset-bottom))}
+.cover{display:block;width:100%;height:auto;aspect-ratio:16/10;border:1px solid var(--ink)}
+.art{display:block;width:100%;height:auto;margin:18px 0 6px;border:1px solid var(--ink)}
+.hi{margin-top:28px;font-size:16px;color:var(--sub)}
+h1{margin-top:6px;font-weight:800;font-size:clamp(28px,8vw,36px);line-height:1.3;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--stamp) 58%)}
+.lead{margin-top:16px;font-size:17px;color:var(--sub)}
+.lead b{color:var(--ink);font-weight:600}
+h2{margin:44px 0 12px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+h2+p{font-size:16px;color:var(--sub);margin-bottom:12px}
+ol.prep{list-style:none;display:grid;gap:8px}
+ol.prep li{display:flex;gap:12px;align-items:baseline;padding:14px 16px;background:var(--card);border:1px solid var(--line);font-size:16px}
+ol.prep li small{display:block;color:var(--sub);font-size:14px}
+.n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;font-weight:800;font-size:13px;background:var(--ink);color:#fff;transform:translateY(-1px)}
+.step{margin-top:20px;padding:22px 18px 18px;background:var(--card);border:1px solid var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.04em;padding:4px 10px;background:var(--stamp)}
+.badge i{width:10px;height:10px;display:inline-block;border:1.5px solid var(--ink)}
+.step h3{margin-top:12px;font-weight:800;font-size:22px;line-height:1.35;letter-spacing:-.02em}
+.step h3 small{display:block;font-size:14px;font-weight:600;color:var(--dim);letter-spacing:0}
+.step .sub{margin-top:4px;font-size:16px;color:var(--sub)}
+.step>p{margin-top:8px;font-size:16px}
+.shot{display:block;width:100%;height:auto;margin-top:14px;border:1px solid var(--line)}
+ol.do{list-style:none;margin-top:16px;display:grid;gap:10px}
+ol.do li{display:flex;gap:10px;align-items:baseline;font-size:16px}
+.lbl{margin-top:16px;font-weight:800;font-size:14px;color:var(--dim)}
+.copy{position:relative;margin-top:10px;background:var(--box);border:1px solid var(--line)}
+.copy pre{margin:0;padding:14px 14px 50px;font-family:ui-monospace,Consolas,"D2Coding",monospace;font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-all}
+.copy pre.ko{font-family:inherit;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+.copy button{position:absolute;right:8px;bottom:8px;appearance:none;border:1px solid var(--ink);background:#fff;font:800 13px Paperlogy,sans-serif;color:var(--ink);min-height:36px;padding:0 14px;cursor:pointer}
+.copy button.ok{background:var(--stamp)}
+.copy.line{display:flex;align-items:center}
+.copy.line pre{flex:1;min-width:0;padding:12px 10px 12px 14px;word-break:normal;overflow-wrap:anywhere}
+.copy.line button{position:static;flex:none;margin:6px}
+.k{font-family:Paperlogy,sans-serif;font-weight:600}
+.done{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:16px;font-weight:600}
+.done::before{content:"✓ ";font-weight:800}
+.tip{margin-top:12px;font-size:14px;color:var(--dim)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--box);padding:1px 5px}
+ul.chk{list-style:none;display:grid;gap:8px}
+ul.chk li{display:flex;align-items:baseline;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--line);font-size:16px}
+ul.chk li::before{content:"✓";flex:none;display:inline-grid;place-items:center;width:22px;height:22px;font-weight:800;font-size:13px;background:var(--stamp)}
+ul.warn{list-style:none;display:grid;gap:8px}
+ul.warn li{padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);font-size:16px}
+table.num{width:100%;margin-top:12px;border-collapse:collapse;font-size:15px}
+table.num td{padding:9px 0;border-bottom:1px dashed var(--line)}
+table.num td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.src{margin-top:28px;font-size:14px;color:var(--dim)}
+.bye{margin-top:32px;font-size:17px}
+.sign{margin-top:20px;font-weight:800;font-size:16px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:28px;min-height:56px;padding:0 20px;background:var(--stamp);border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+.cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+/* 비밀코드 100 */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:sticky;top:0;z-index:2;padding:10px 0;background:var(--paper)}
+.pills button{appearance:none;border:1px solid var(--ink);background:#fff;font:600 14px Paperlogy,sans-serif;color:var(--ink);min-height:36px;padding:0 12px;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cat h3{margin-top:30px;font-weight:800;font-size:20px}
+.cat>p{font-size:15px;color:var(--sub)}
+.code{display:block;width:100%;text-align:left;margin-top:8px;padding:14px 14px 12px;background:var(--card);border:1px solid var(--line);font:inherit;color:inherit;cursor:pointer}
+.code:hover{border-color:var(--ink)}
+.code .top{display:flex;align-items:baseline;gap:8px}
+.code b{font-family:ui-monospace,Consolas,monospace;font-size:15px}
+.code .w{font-size:13px;color:var(--dim);flex:1}
+.code .c{font-weight:800;font-size:13px;border:1px solid var(--ink);padding:2px 8px}
+.code.ok .c{background:var(--stamp)}
+.code p{margin-top:6px;font-size:15px;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+<img class="cover" src="cover.png" alt="픽셀 마법사와 클로드 안에서 지피티+제미나이 쓰는법 제목">
+
+<p class="hi">안녕하세요 ai 술사 성준입니다.</p>
+<h1>클로드 안에서<br><em>지피티+제미나이 쓰는법</em></h1>
+<p class="lead">이미지는 GPT, 글은 클로드, 긴 영상 요약은 제미나이.<br>근데 세 개를 왔다 갔다 하기 귀찮죠?</p>
+<p class="lead">클로드를 <b>팀장</b>으로 세워 두면 알아서 나눠 시켜요.<br>제가 초간단으로 알려드릴게요.</p>
+<img class="art" src="art.jpg" alt="주황색 큐브 마법사가 작은 조수 둘에게 일을 나눠 주는 책상 장면">
+<h2>준비물</h2><ol class="prep"><li><span class="n">1</span><span>클로드 유료 플랜<small>크롬 확장 프로그램은 유료 플랜에서만 쓸 수 있어요.</small></span></li><li><span class="n">2</span><span>크롬 브라우저</span></li><li><span class="n">3</span><span>GPT·제미나이 계정<small>무료 계정도 괜찮아요.</small></span></li></ol>
+<section class="step"><span class="badge">STEP 1</span><h3>크롬에 클로드 확장 프로그램 설치</h3><p class=sub>claude.com/chrome 에서 'Chrome에 추가'를 눌러요.</p><img class="art" src="step1.jpg" alt="Claude in Chrome 공식 페이지의 Chrome에 추가 버튼"><p class="done">주소창 옆에 Claude 아이콘이 생기면 설치 끝이에요.</p></section>
+<section class="step"><span class="badge">STEP 2</span><h3>확장 프로그램 열고 로그인</h3><p class=sub>크롬 오른쪽 위 확장 프로그램 아이콘에서 Claude를 눌러요.</p><p class="done">쓰던 클로드 계정으로 로그인하면 돼요.</p></section>
+<section class="step"><span class="badge">STEP 3</span><h3>팀장 프롬프트 붙여넣기</h3><p class=sub>아래 프롬프트를 복사해서 클로드에 붙여넣어요.</p><div class="copy"><pre class="ko">너는 내 AI 팀의 팀장이야. 크롬에 연결돼 있으니까, 일에 따라 아래 팀원한테 직접 시켜.
+- 유튜브 영상·긴 자료 요약: 제미나이(gemini.google.com)
+- 이미지 생성: 챗GPT(chatgpt.com)
+- 글쓰기·기획·최종 정리: 네가 직접
+
+일하는 순서
+1. 내 요청을 보고 누구한테 뭘 시킬지 한 줄로 먼저 말해.
+2. 크롬에서 해당 사이트를 열고, 그 AI가 잘 알아듣게 프롬프트를 네가 써서 넣어.
+3. 답이 나오면 읽어 와서, 다음 팀원한테 넘기거나 정리해.
+4. 마지막에 결과를 한 번에 보여줘.
+
+결제, 삭제, 로그인 정보 입력은 하지 말고 나한테 물어봐.</pre><button type="button">복사</button></div><p class="done">이 프롬프트가 클로드를 팀장으로 만들어요.</p></section>
+<section class="step"><span class="badge">STEP 4</span><h3>일 시켜 보기</h3><p class=sub>하고 싶은 일을 한 문장으로 말해요.</p><p class="lbl">이렇게 말해 보세요</p><div class="copy line"><pre class="ko">지피티로 이미지 만들어줘: (만들고 싶은 이미지 설명)</pre><button type="button">복사</button></div><div class="copy line"><pre class="ko">제미나이로 자료조사해줘: (주제)</pre><button type="button">복사</button></div><div class="copy line"><pre class="ko">이 유튜브 영상 요약하고, 이미지로 만들어서 보여줘 (영상 링크)</pre><button type="button">복사</button></div><div class="copy line"><pre class="ko">제미나이로 이 PDF 요약하고, 그 내용으로 블로그 글 써줘</pre><button type="button">복사</button></div><div class="copy line"><pre class="ko">지피티로 썸네일 시안 3장 만들고, 제일 나은 걸 골라줘</pre><button type="button">복사</button></div><p class="done">클로드가 제미나이와 GPT 창을 열어 직접 시키면 성공이에요.</p></section>
+<h2>알아 두면 편해요</h2>
+<ul class="chk"><li><span>GPT와 제미나이는 같은 크롬에서 미리 로그인해 두세요</span></li><li><span>처음 여는 사이트는 클로드가 허용할지 물어봐요</span></li><li><span>팀원을 바꾸고 싶으면 프롬프트의 사이트 이름만 바꾸면 돼요</span></li></ul>
+<p class="tip">클로드가 화면을 대신 눌러 주는 방식이라 직접 할 때보다 느릴 수 있어요. 결제, 삭제 같은 건 꼭 직접 확인하세요.</p>
+<h2>이럴 때 꺼내 쓰세요</h2>
+<ul class="chk"><li><span>긴 영상을 요약해서 카드뉴스로 만들 때</span></li><li><span>자료 조사부터 글, 이미지까지 한 번에 맡길 때</span></li><li><span>AI를 여러 개 켜 놓고 복사해 붙이기 귀찮을 때</span></li></ul>
+
+<p class="bye">궁금하신 점은 DM으로 편하게 물어봐 주세요 🪄</p>
+<p class="sign">From. ai 술사 | 성준</p>
+<a class="cta" href="../../">ai술사의 모든 꿀팁 확인하기!</a>
+</main>
+<script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){cp(b.parentNode.querySelector('pre').textContent,function(r){
+    b.textContent=r?'복사됨 ✓':'길게 눌러 복사';b.classList.toggle('ok',r);setTimeout(function(){b.textContent='복사';b.classList.remove('ok')},1600)})});
+});
+function cp(t,cb){function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();
+  var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(a);cb(r)}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){cb(true)},fb)}else fb();}
+
+</script>
+</body>
+</html>
