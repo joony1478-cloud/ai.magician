@@ -21,10 +21,27 @@
 /plugin install humanize-korean@im-not-ai
 출처: github.com/epoko77-ai/im-not-ai
 
-## 댓글 키워드 자동 DM ('말투')
-반가워요, AI술사예요 🙌 말씀하신 'AI티 안나게 글 쓰는법' 주문서는 여기서 바로 열 수 있어요 👉 https://joony1478-cloud.github.io/ai.magician/
-(이름·연락처 한 번만 남기면 주문서 19편이 전부 열려요)
-매일 바로 써먹는 AI 꿀팁 올리니까 팔로우해두시면 놓치지 않아요!
+## 자동 DM 셋팅 (소셜비즈)
+- 대상 게시물: 이 게시물만
+- 트리거 키워드: 말투 (포함 일치 — '말투요', '말투!' 도 반응)
+- 버튼 이름: 주문서 열기 → https://joony1478-cloud.github.io/ai.magician/scrolls/writing/
+
+### DM 메시지
+반가워요, AI술사예요 🙌
+말씀하신 'AI티 안나게 글 쓰는법' 주문서 보내드려요!
+
+👉 https://joony1478-cloud.github.io/ai.magician/scrolls/writing/
+
+✔︎ im-not-ai 설치 명령어
+✔︎ 내 말투를 학습시키는 복붙 프롬프트
+다 들어 있어요.
+
+매일 바로 써먹는 AI 꿀팁 올리니까 팔로우해두시면 놓치지 않아요 ✨
+
+### 공개 댓글 답글 (3개 돌려쓰기)
+DM 보냈어요! 📩 확인해보세요
+보내드렸어요 🙌 DM함 확인해주세요
+주문서 발송 완료 ✨ DM 확인!
 
 ## 스토리 공유 문구
 "AI가 쓴 글, 티 나요 안 나요?" + 투표 스티커(난다 / 안 난다) → 다음 날 결과와 함께 게시물 다시 공유
