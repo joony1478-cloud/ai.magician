@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>다음 주문서 설문 | AI술사</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#f6f6f4">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon.png" type="image/png">
+<!--
+  메일 설문 버튼이 연결되는 페이지. ?pick=data|plan|web|image|etc
+  들어오는 순간 선택을 Supabase survey_responses 표에 저장 (etc는 글을 적어야 저장).
+  같은 브라우저에서 새로고침해도 두 번 세지 않도록 localStorage로 막음.
+
+  [Supabase 1회 설정 - SQL Editor]
+    create table survey_responses (
+      id bigint generated always as identity primary key,
+      pick text not null,
+      note text,
+      created_at timestamptz default now()
+    );
+    alter table survey_responses enable row level security;
+    grant insert on table survey_responses to anon;
+    create policy "anon can insert" on survey_responses for insert to anon
+      with check (pick in ('data','plan','web','image','etc') and (note is null or char_length(note) <= 1000));
+    -- 조회 정책 없음 → 결과는 대시보드 Table Editor에서만 봄
+-->
+<style>
+@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-4Regular.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2) format("woff2")}
+:root{--bg:#f6f6f4;--card:#fff;--ink:#1f1f1f;--sub:#5f5f5a;--dim:#8a8a85;--line:#e6e6e2;--y:#f2e15b}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{font-family:Paperlogy,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;background:var(--bg);color:var(--ink);line-height:1.65;word-break:keep-all;min-height:100dvh}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+main{max-width:560px;margin:0 auto;padding:32px 16px calc(48px + env(safe-area-inset-bottom))}
+.card{background:var(--card);border-radius:14px;padding:30px 26px 28px}
+.from{display:flex;align-items:center;gap:10px;font-size:14px;line-height:1.3}
+.from i{font-style:normal;width:34px;height:34px;display:grid;place-items:center;background:var(--ink);color:var(--y);border-radius:9px;font-weight:800}
+.from small{display:block;color:var(--dim);font-size:12px}
+h1{margin-top:26px;font-weight:800;font-size:24px;line-height:1.4;letter-spacing:-.02em}
+.lead{margin-top:10px;font-size:16px;color:var(--sub)}
+.opts{margin-top:22px;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.opt{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:16px 18px;border:0;border-bottom:1px solid #eeeeea;background:#fff;font:inherit;color:inherit;cursor:pointer}
+.opt:last-child{border-bottom:0}
+.opt:hover{background:#fafaf8}
+.opt b{display:block;font-size:16px}
+.opt span{display:block;font-size:14px;color:#77776f}
+.opt .ck{margin-left:auto;flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid #cfcfc9;display:grid;place-items:center;font-size:13px;font-weight:800}
+.opt[aria-pressed=true]{background:#fbfaf3}
+.opt[aria-pressed=true] .ck{background:var(--ink);border-color:var(--ink);color:var(--y)}
+.done{margin-top:18px;padding:16px 18px;border-radius:12px;background:#fbfaf3;border:1px solid #ece8d2;font-size:15px}
+.done b{display:block;font-size:16px;margin-bottom:2px}
+.more{margin-top:22px}
+.more label{display:block;font-weight:800;font-size:15px;margin-bottom:8px}
+textarea{width:100%;min-height:110px;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px;color:var(--ink);resize:vertical;outline:none}
+textarea:focus{border-color:var(--ink)}
+.btn{margin-top:10px;min-height:48px;padding:0 20px;border:0;border-radius:10px;background:var(--ink);color:#fff;font:800 15px Paperlogy,sans-serif;cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.msg{margin-top:10px;font-size:14px;color:var(--sub);min-height:22px}
+.back{display:inline-block;margin-top:22px;font-size:14px;color:var(--sub);text-decoration:underline;text-underline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+  <div class="card">
+    <div class="from"><i aria-hidden="true">술</i><div><b>AI술사 성준</b><small>다음 주문서 설문</small></div></div>
+    <h1>요즘 일하면서 시간을<br>제일 많이 잡아먹는 건?</h1>
+    <p class="lead">제일 많이 나온 답이 노트의 첫 장이 돼요.</p>
+
+    <div class="opts" id="opts" role="group" aria-label="선택지">
+      <button class="opt" type="button" data-pick="data"><div><b>데이터 분석</b><span>엑셀 정리, 표·차트, 보고서 숫자</span></div><em class="ck" aria-hidden="true"></em></button>
+      <button class="opt" type="button" data-pick="plan"><div><b>기획</b><span>기획서, 발표 자료, 아이디어 정리</span></div><em class="ck" aria-hidden="true"></em></button>
+      <button class="opt" type="button" data-pick="web"><div><b>웹사이트 디자인</b><span>소개 페이지, 랜딩페이지, 신청 페이지</span></div><em class="ck" aria-hidden="true"></em></button>
+      <button class="opt" type="button" data-pick="image"><div><b>이미지 디자인</b><span>상세페이지, 카드뉴스, 배너, 썸네일</span></div><em class="ck" aria-hidden="true"></em></button>
+      <button class="opt" type="button" data-pick="etc"><div><b>다른 게 더 급해요</b><span>직접 적어주시면 꼭 읽을게요</span></div><em class="ck" aria-hidden="true"></em></button>
+    </div>
+
+    <div class="done" id="done" hidden role="status"></div>
+
+    <form class="more" id="more" hidden>
+      <label for="note" id="noteL">한 마디 더 남겨주실래요? (선택)</label>
+      <textarea id="note" maxlength="1000" placeholder="예) 매주 보고서용 엑셀 정리에 2시간씩 써요"></textarea>
+      <button class="btn" id="send" type="submit">보내기</button>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </form>
+
+    <a class="back" href="../">무료 주문서 보러 가기</a>
+  </div>
+</main>
+<script>
+const SUPABASE_URL = "https://jfvrjfqdjrlrwuwiaybo.supabase.co";
+const SUPABASE_KEY = "sb_publishable_nqzDwW_bSE0jUpu66E9o_w_nPP1N7yD";
+const PICKS = {data:"데이터 분석", plan:"기획", web:"웹사이트 디자인", image:"이미지 디자인", etc:"다른 것"};
+const $ = s => document.querySelector(s);
+const seen = k => { try { return localStorage.getItem("svy_"+k)==="1"; } catch(e){ return false; } };
+const mark = k => { try { localStorage.setItem("svy_"+k,"1"); } catch(e){} };
+
+async function save(row){
+  const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 8000);
+  try{
+    const r = await fetch(`${SUPABASE_URL}/rest/v1/survey_responses`, {method:"POST", signal:ctrl.signal,
+      headers:{apikey:SUPABASE_KEY, "Content-Type":"application/json", Prefer:"return=minimal"}, body:JSON.stringify(row)});
+    return r.ok;
+  }catch(e){ return false; } finally{ clearTimeout(t); }
+}
+
+let pick = null;
+function select(p){
+  pick = p;
+  document.querySelectorAll(".opt").forEach(b=>{ const on = b.dataset.pick===p; b.setAttribute("aria-pressed", on); b.querySelector(".ck").textContent = on ? "✓" : ""; });
+  const etc = p==="etc";
+  $("#more").hidden = false;
+  $("#noteL").textContent = etc ? "어떤 일이 제일 급하세요?" : "한 마디 더 남겨주실래요? (선택)";
+  $("#note").required = etc;
+  if(etc){ $("#done").hidden = true; $("#note").focus(); return; }
+  $("#done").hidden = false;
+  $("#done").innerHTML = `<b>‘${PICKS[p]}’ 골라주셨어요. 고마워요!</b>완성되면 제일 먼저 메일로 보내드릴게요.`;
+  if(!seen("pick")){ save({pick:p}).then(ok=>{ if(ok) mark("pick"); }); }
+}
+
+document.querySelectorAll(".opt").forEach(b=>b.addEventListener("click", ()=>select(b.dataset.pick)));
+$("#more").addEventListener("submit", async e=>{
+  e.preventDefault();
+  const note = $("#note").value.trim();
+  if(!note){ $("#msg").textContent = pick==="etc" ? "한 줄만 적어주세요." : ""; return; }
+  $("#send").disabled = true; $("#msg").textContent = "보내는 중…";
+  const ok = await save({pick, note});
+  $("#send").disabled = false;
+  if(ok){ $("#msg").textContent = "잘 받았어요. 꼭 읽을게요!"; $("#note").value = ""; if(pick==="etc") mark("pick"); }
+  else $("#msg").textContent = "전송이 안 됐어요. 잠시 후 다시 눌러주세요.";
+});
+
+const q = new URLSearchParams(location.search).get("pick");
+if(PICKS[q]) select(q);
+</script>
+</body>
+</html>
