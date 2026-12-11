@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+.k-badge{left:60px;top:30px}
+.img{position:absolute;left:140px;top:44px;width:470px;height:560px;border-radius:16px;border:3px solid #111;overflow:hidden;background:linear-gradient(#efe6d8 0 58%,#b98a5e 58%)}
+.win{position:absolute;left:40px;top:40px;width:180px;height:200px;background:#cfe6f3;border:8px solid #fff;border-radius:6px}
+.plant{position:absolute;right:50px;top:150px;width:70px;height:120px;border-radius:50% 50% 10px 10px;background:#6f9a5b}
+.glass{position:absolute;left:170px;top:260px;width:130px;height:190px;border:6px solid #fff;border-top:none;border-radius:0 0 26px 26px;background:rgba(255,255,255,.25);overflow:hidden}
+#liq{position:absolute;left:0;right:0;bottom:0;height:78%}
+.straw{position:absolute;left:250px;top:200px;width:12px;height:200px;background:#e05a4a;transform:rotate(12deg);border-radius:6px}
+.plate{position:absolute;left:300px;top:420px;width:150px;height:44px;border-radius:50%;background:#fff}
+.chat{position:absolute;left:640px;top:44px;width:330px;display:grid;gap:16px}
+.k-me{font-size:28px;max-width:100%;line-height:1.45}
+.ok{font-weight:900;font-size:30px;color:#2f8f5b;display:grid;gap:6px}
+.ok span{color:#888;font-size:23px;font-weight:700}
+</style></head><body>
+<div class="k-badge">4</div>
+<div class="img"><div class="win"></div><div class="plant"></div><div class="straw"></div><div class="glass"><div id="liq"></div></div><div class="plate"></div></div>
+<div class="chat"><div class="k-me" id="me"></div><div class="ok" id="ok">✓ 컵만 바뀌었어요<span>창문·화분·접시는 그대로</span></div></div>
+<script>
+K.dur(6);
+const e=K.type("#me","나머지는 그대로 두고 컵만 딸기 라떼로 바꿔줘. 다른 건 절대 건드리지 마.",0.3,16);
+K.at(t=>{const p=Math.max(0,Math.min(1,(t-e-0.4)/0.8));
+  const mix=(a,b)=>a.map((v,i)=>Math.round(v+(b[i]-v)*p));
+  const top=mix([214,180,140],[245,190,205]), bot=mix([150,100,60],[236,120,150]);
+  document.getElementById("liq").style.background=`linear-gradient(rgb(${top}),rgb(${bot}))`;});
+K.show("#ok",e+1.4,"up",.4);
+</script></body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+.k-badge{left:60px;top:30px}
+.list{position:absolute;left:140px;top:44px;width:830px;display:grid;gap:16px}
+.chip{display:flex;justify-content:space-between;align-items:center;padding:20px 26px;border:3px solid #111;border-radius:16px;background:#fff;font-weight:800;font-size:30px;color:#111}
+.chip small{font-weight:800;font-size:20px;padding:6px 14px;border-radius:8px;background:#f0efeb;color:#555}
+.chip.y{background:#f2e15b}
+.chip.done small{background:#111;color:#f2e15b}
+</style></head><body>
+<div class="k-badge">5</div>
+<div class="list">
+  <div class="chip" id="c0">세로 9:16 비율로 만들어줘<small>복사</small></div>
+  <div class="chip" id="c1">로고, 워터마크, 글자 없이<small>복사</small></div>
+  <div class="chip" id="c2">한국 사람, 한국 배경으로<small>복사</small></div>
+  <div class="chip" id="c3">배경은 단색으로 깔끔하게, 제품만 크게<small>복사</small></div>
+  <div class="chip y" id="c4">방금 이미지 스타일 그대로 하나 더<small>복사</small></div>
+</div>
+<script>
+K.dur(6.5);
+for(let i=0;i<5;i++){K.show("#c"+i,0.2+i*0.45,"left",.35); K.cls("#c"+i,"done",2.8+i*0.5);
+  K.at(t=>{document.querySelector("#c"+i+" small").textContent=t>=2.8+i*0.5?"복사됨 ✓":"복사"});}
+</script></body></html>

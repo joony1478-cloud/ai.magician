@@ -1,0 +1,71 @@
+{
+  "meta": {
+    "slug": "2026-12-11-real-photo",
+    "date": "2026-12-11",
+    "topic": "GPT 이미지 진짜 사진처럼 만드는 프롬프트 (릴스 리메이크)",
+    "format": "프롬프트 레시피형",
+    "source": "scrolls/gpt-image-real",
+    "ctaKeyword": "사진",
+    "altCovers": [
+      "AI 사진 티,\n세 줄이면 사라져요",
+      "GPT 사진,\n폰으로 찍은 것처럼"
+    ]
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "coverStyle": "news",
+      "series": false,
+      "chip": "AI 꿀팁",
+      "chipStyle": "outline",
+      "title": "AI 사진 플라스틱 같죠?\n세 줄이면 진짜 사진 돼요",
+      "media": "assets/01.gif",
+      "_scene": "주문서 실제 비교 사진: 그냥 뽑은 사진 → 세 줄 붙인 사진으로 와이프"
+    },
+    {
+      "type": "body",
+      "title": "1. 세 줄 붙이기",
+      "media": "assets/02.gif",
+      "body": "만들고 싶은 장면을 <b>한국어로</b> 쓰고\n그 아래 <mark>이 세 줄</mark>을 그대로 붙이세요\n영어 그대로 붙여야 더 잘 먹혀요.",
+      "_scene": "장면 한 줄 타이핑 → 카메라·빛/질감/AI티 금지 세 줄 등장"
+    },
+    {
+      "type": "body",
+      "theme": "light",
+      "title": "2. 상황별 첫 줄",
+      "media": "assets/03.gif",
+      "body": "첫 줄은 <b>장소·시간·빛</b>까지 구체적으로\n<mark class=\"w\">제품·메뉴·프로필·공간</mark> 다 돼요\n그 아래엔 아까 세 줄 그대로!",
+      "_scene": "탭 4개(제품·메뉴·프로필·공간) 돌아가며 예시 첫 줄 타이핑"
+    },
+    {
+      "type": "body",
+      "title": "3. 한글은 따옴표",
+      "media": "assets/04.gif",
+      "body": "넣을 글자는 <b>큰따옴표</b>로 감싸세요\n<mark>한 번에 두 줄까지</mark>가 안전해요\n틀린 글자는 그 글자만 다시 고쳐달라고!",
+      "_scene": "따옴표 없이 = 깨진 한글 포스터 / 따옴표 = 정확한 포스터"
+    },
+    {
+      "type": "body",
+      "theme": "light",
+      "title": "4. 고칠 땐 이 문장",
+      "media": "assets/05.gif",
+      "body": "다시 뽑으면 <b>마음에 든 부분까지</b> 바뀌어요\n<mark class=\"w\">나머지는 그대로 두고</mark>로 시작하세요\n바꿀 부분만 쏙 바뀌어요.",
+      "_scene": "부분 수정 문장 타이핑 → 컵 색만 딸기 라떼로, 나머지 그대로"
+    },
+    {
+      "type": "body",
+      "title": "5. 자주 쓰는 규칙",
+      "media": "assets/06.gif",
+      "body": "필요한 것만 <b>골라서 한 줄씩</b> 붙여요\n마음에 들면 <mark>스타일 그대로 하나 더</mark>\n같은 느낌으로 계속 뽑을 수 있어요.",
+      "_scene": "규칙 5개 칩이 차례로 등장 → 복사됨"
+    },
+    {
+      "type": "cta",
+      "media": "assets/07.gif",
+      "title": "실사 프롬프트,\n<mark>복붙용</mark>으로 드릴게요",
+      "keyword": "사진",
+      "dm": "세 줄 프롬프트·규칙 모음 주문서를 DM으로 보내드려요",
+      "follow": "매일 바로 써먹는 AI 꿀팁"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* 표지: 실제 비교 사진(주문서 cmp_without / cmp_with)을 좌→우로 쓸어 넘기는 Before/After. 상단 1080x810, 아래는 제목 자리 */
+body{background:#0b0b0b}
+.ph{position:absolute;left:0;top:0;width:1080px;height:810px;background-size:cover;background-position:center}
+#a{background-image:url(../cmp_without.jpg)}
+#b{background-image:url(../cmp_with.jpg)}
+#bar{position:absolute;top:0;width:6px;height:810px;margin-left:-3px;background:#f2e15b;box-shadow:0 0 24px rgba(0,0,0,.5)}
+#knob{position:absolute;top:381px;width:64px;height:64px;margin-left:-32px;border-radius:50%;background:#f2e15b;color:#111;display:grid;place-items:center;font-weight:900;font-size:30px;box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.tag{position:absolute;top:118px;padding:10px 22px 8px;border-radius:999px;font-weight:900;font-size:34px;letter-spacing:-.03em}
+#ta{left:40px;background:#e05a4a;color:#fff}
+#tb{right:40px;background:#f2e15b;color:#111}
+.fade{position:absolute;left:0;right:0;top:610px;height:220px;background:linear-gradient(transparent,#0b0b0b)}
+</style></head><body>
+<div class="ph" id="a"></div>
+<div class="ph" id="b"></div>
+<div id="bar"></div><div id="knob">⇆</div>
+<div class="tag" id="ta">그냥 뽑으면</div>
+<div class="tag" id="tb">세 줄 붙이면</div>
+<div class="fade"></div>
+<script>
+K.dur(6);
+const $=id=>document.getElementById(id), ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
+K.at(t=>{
+  // 0~1.2 그냥 / 1.2~2.4 오른쪽으로 쓸기 / 2.4~4.6 세 줄 / 4.6~5.8 되돌리기
+  let p = t<1.2?0 : t<2.4?ease((t-1.2)/1.2) : t<4.6?1 : t<5.8?1-ease((t-4.6)/1.2) : 0;
+  const x=1080*(1-p);                       // 오른쪽 After 가 왼쪽으로 덮어오는 와이프
+  $("b").style.clipPath=`inset(0 0 0 ${x}px)`;
+  $("bar").style.left=$("knob").style.left=x+"px";
+  const show=p>0.02&&p<0.98; $("bar").style.opacity=$("knob").style.opacity=show?1:0;
+  $("ta").style.opacity=1-p; $("tb").style.opacity=p;
+});
+</script></body></html>
