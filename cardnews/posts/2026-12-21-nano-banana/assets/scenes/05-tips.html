@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* 마지막 장: 잘 쓰는 팁 모음 (제목까지 GIF 안에 그림) + 하단 댓글 키워드 띠 */
+body{background:#0b0b0b;color:#f4f4f1}
+.series{position:absolute;left:0;right:0;top:46px;text-align:center;font-weight:500;font-size:30px;color:#d8d8d4;letter-spacing:-.03em}
+h1{position:absolute;left:0;right:0;top:110px;margin:0;text-align:center;font-weight:900;font-size:80px;letter-spacing:-.055em}
+h1 span{color:#f2e15b}
+.list{position:absolute;left:80px;right:80px;top:250px;display:grid;gap:16px}
+.row{display:flex;gap:22px;align-items:center;padding:20px 26px;border:2px solid #2a2a2a;border-radius:18px;background:#141414}
+.row b{flex:none;width:52px;height:52px;border-radius:50%;background:#f2e15b;color:#111;display:grid;place-items:center;font-weight:900;font-size:26px}
+.row div{font-weight:700;font-size:31px;line-height:1.35;letter-spacing:-.03em}
+.row small{display:block;font-weight:500;font-size:23px;color:#a9a9a4;margin-top:3px}
+.row em{font-style:normal;background:#f2e15b;color:#111;padding:0 6px}
+.new{display:inline-block;margin-left:8px;font-size:17px;font-weight:900;color:#111;background:#fff;border-radius:6px;padding:2px 7px 1px;vertical-align:4px}
+.band{position:absolute;left:80px;right:80px;top:1090px;display:flex;align-items:center;justify-content:center;gap:14px;padding:22px;border-radius:18px;border:3px solid #f2e15b;font-weight:800;font-size:31px}
+.band span{background:#f2e15b;color:#111;padding:2px 12px}
+</style></head><body>
+<div class="series">오늘 바로 써먹는 AI, AI술사</div>
+<h1>잘 쓰는 <span>팁 모음</span></h1>
+<div class="list">
+ <div class="row" id="r1"><b>1</b><div>첫 줄에 <em>"실제 사진"</em>인지 못 박기<small>안 쓰면 그림체로 나올 때가 많아요</small></div></div>
+ <div class="row" id="r2"><b>2</b><div>비율·용도를 먼저 적기<small>"세로 4:5 인스타용", "가로 16:9 썸네일"</small></div></div>
+ <div class="row" id="r3"><b>3</b><div>글자는 <em>"큰따옴표"</em>, 색은 <em>#코드</em><small>한글 제목도 정확하게, 색도 정확하게</small></div></div>
+ <div class="row" id="r4"><b>4</b><div>고칠 땐 다시 뽑지 말고 "○○만 바꿔줘"<span class="new">나노바나나3</span><small>물체 하나만 골라서 고칠 수 있어요</small></div></div>
+ <div class="row" id="r5"><b>5</b><div>"투명 배경으로" 한마디<span class="new">나노바나나3</span><small>스티커·로고·아이콘이 바로 나와요</small></div></div>
+ <div class="row" id="r6"><b>6</b><div>마음에 든 스타일은 저장 → <em>@이름</em><span class="new">나노바나나3</span><small>다음부터 @이름만 불러서 같은 느낌으로</small></div></div>
+</div>
+<div class="band" id="band">댓글에 <span>나노</span> → 프롬프트 원문 DM</div>
+<script>
+K.dur(6);
+for(let i=1;i<=6;i++) K.show("#r"+i,0.15+i*0.35,"left",.35);
+K.show("#band",2.6,"up",.4);
+K.at(t=>{const b=document.getElementById("band"); if(t>3.2) b.style.boxShadow=`0 0 ${12+12*Math.abs(Math.sin(t*2.5))}px rgba(242,225,91,.5)`;});
+</script></body></html>

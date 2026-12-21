@@ -1,0 +1,28 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+.k-badge{left:40px;top:24px}
+.pc{position:absolute;left:66px;top:54px;width:520px;height:560px;background:#fff;border:3px solid #111;border-radius:18px;padding:22px 24px;box-shadow:0 18px 40px rgba(0,0,0,.12)}
+.pc h6{margin:0 0 12px;font-weight:900;font-size:19px;letter-spacing:.04em;color:#999}
+#tx{font-weight:500;font-size:21.5px;line-height:1.55;color:#222;white-space:pre-wrap}
+.hl{background:#f2e15b;font-weight:700}
+.res{position:absolute;left:616px;top:40px;width:420px;height:580px;border-radius:16px;overflow:hidden;border:3px solid #111;background:#ddd}
+.res div{position:absolute;inset:0;background:url(../r3.png) center/cover}
+.tag{position:absolute;left:630px;top:52px;z-index:3;padding:6px 14px 4px;border-radius:999px;background:#111;color:#f2e15b;font-weight:900;font-size:18px}
+</style></head><body>
+<div class="k-badge">3</div>
+<div class="pc"><h6>나노바나나 프롬프트</h6><div id="tx"></div></div>
+<div class="res"><div id="im"></div></div><div class="tag" id="tag">결과 ✓</div>
+<script>
+K.dur(7);
+const H=`미니멀 타이포그래피 행사 포스터.
+크림색(<span class="hl">#F4EFE6</span>) 배경 가운데에 커다란 주황색(<span class="hl">#E8603C</span>) 원, 그 아래 굵은 한글 제목 <span class="hl">"연말 북마켓"</span>, 맨 아래 작은 글씨 <span class="hl">"12.27 SAT 성수동"</span>.
+스위스 스타일 그리드, 여백 넉넉하게, 리소 인쇄물 같은 은은한 종이 질감.
+<span class="hl">다른 글자는 넣지 말 것.</span> 세로 3:4.`;
+const plain=H.replace(/<[^>]+>/g,""), tx=document.getElementById("tx");
+const end=0.3+plain.length/95;
+K.at(t=>{const n=Math.max(0,Math.min(plain.length,Math.floor((t-0.3)*95)));
+  if(n>=plain.length){tx.innerHTML=t>end+0.3?H:plain;return}
+  tx.textContent=plain.slice(0,n)});
+K.at(t=>{const p=Math.max(0,Math.min(1,(t-end-0.4)/1.1)), im=document.getElementById("im");
+  im.style.opacity=p; im.style.filter=`blur(${(1-p)*18}px) saturate(${0.4+0.6*p})`; im.style.transform=`scale(${1.08-0.08*p})`;});
+K.show("#tag",end+1.4,"pop",.35);
+</script></body></html>

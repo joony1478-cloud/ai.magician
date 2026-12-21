@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/* 표지: 나노바나나로 만든 결과 3장이 천천히 줌하며 넘어감. 상단 1080x860, 아래는 제목 자리 */
+body{background:#0b0b0b}
+.ph{position:absolute;left:0;top:0;width:1080px;height:860px;background-size:cover;background-position:center 30%;opacity:0;transform-origin:50% 40%}
+#p1{background-image:url(../r1.png)} #p2{background-image:url(../r2.png);background-position:center 55%} #p3{background-image:url(../r3.png);background-position:center 18%}
+.lab{position:absolute;left:40px;top:112px;padding:10px 22px 8px;border-radius:999px;background:#f2e15b;color:#111;font-weight:900;font-size:32px;opacity:0}
+.dots{position:absolute;right:44px;top:126px;display:flex;gap:10px}
+.dots i{width:14px;height:14px;border-radius:50%;background:rgba(255,255,255,.45)}
+.dots i.on{background:#f2e15b}
+.fade{position:absolute;left:0;right:0;top:620px;height:260px;background:linear-gradient(transparent,#0b0b0b)}
+</style></head><body>
+<div class="ph" id="p1"></div><div class="ph" id="p2"></div><div class="ph" id="p3"></div>
+<div class="lab" id="l1">실사 사진</div><div class="lab" id="l2">제품 광고컷</div><div class="lab" id="l3">포스터 디자인</div>
+<div class="dots"><i id="d1"></i><i id="d2"></i><i id="d3"></i></div>
+<div class="fade"></div>
+<script>
+K.dur(6);
+const S=2, X=.45;  // 장당 2초, 0.45초 크로스페이드
+K.at(t=>{for(let i=0;i<3;i++){
+  let local=((t-i*S)%6+6)%6;                // 이 장이 시작된 뒤 흐른 시간 (6초 주기)
+  let a = local<X?local/X : local<S?1 : local<S+X?1-(local-S)/X : 0;
+  const ph=document.getElementById("p"+(i+1)); ph.style.opacity=a; ph.style.transform=`scale(${1.02+0.05*Math.min(1,local/(S+X))})`;
+  document.getElementById("l"+(i+1)).style.opacity=a;
+  document.getElementById("d"+(i+1)).classList.toggle("on",local<S);
+}});
+</script></body></html>

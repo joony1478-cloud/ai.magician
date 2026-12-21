@@ -1,0 +1,54 @@
+{
+  "meta": {
+    "slug": "2026-12-21-nano-banana",
+    "date": "2026-12-21",
+    "topic": "나노바나나 실사 사진·고퀄 디자인 프롬프트 3개 + 잘 쓰는 팁",
+    "format": "프롬프트 레시피형",
+    "ctaKeyword": "나노",
+    "note": "예시 이미지는 Figma 이미지 생성(gemini-3.1-flash-image = 나노바나나 2)으로 만든 실제 결과. r1-illust-fail.png 는 '실제 사진' 지시 없이 그림체로 나온 실패본(팁 1 근거)",
+    "sources": [
+      "https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/ (2026-12-08)",
+      "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/ (2026-12-08, 12-09 수정)"
+    ]
+  },
+  "slides": [
+    {
+      "type": "cover",
+      "coverStyle": "news",
+      "series": false,
+      "chip": "AI 꿀팁",
+      "chipStyle": "outline",
+      "title": "나노바나나 프롬프트 3개\n복붙하면 이 퀄리티",
+      "media": "assets/01.gif",
+      "_scene": "실제 생성 결과 3장(실사·제품·포스터)이 차례로 넘어감"
+    },
+    {
+      "type": "body",
+      "title": "1. 실사 사진",
+      "media": "assets/02.gif",
+      "body": "첫 줄에 <b>'일러스트 말고 실제 사진'</b>\n<mark>카메라·렌즈·빛</mark>까지 적어주세요\n빼면 그림처럼 나올 때가 많아요.",
+      "_scene": "프롬프트 타이핑 → 핵심 구절 형광펜 → 결과 사진이 선명해지며 등장"
+    },
+    {
+      "type": "body",
+      "theme": "light",
+      "title": "2. 제품 광고컷",
+      "media": "assets/03.gif",
+      "body": "제품 + <b>받침·조명 방향</b>을 정해주세요\n배경은 <mark class=\"w\">#헥스코드</mark>로 정확하게\n라벨 글자는 큰따옴표 안에!",
+      "_scene": "세럼병 광고컷 프롬프트 → 결과"
+    },
+    {
+      "type": "body",
+      "title": "3. 포스터 디자인",
+      "media": "assets/04.gif",
+      "body": "색은 <b>#코드</b>, 글자는 \"큰따옴표\"\n<mark>다른 글자는 넣지 말 것</mark> 한 줄 추가\n한글 제목도 안 깨지고 깔끔해요.",
+      "_scene": "연말 북마켓 포스터 프롬프트 → 결과"
+    },
+    {
+      "type": "cover",
+      "textless": true,
+      "media": "assets/05.gif",
+      "_scene": "잘 쓰는 팁 6개 + 댓글 키워드 '나노' 띠 (마지막 장)"
+    }
+  ]
+}
