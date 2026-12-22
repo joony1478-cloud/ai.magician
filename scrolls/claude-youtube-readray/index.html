@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>유튜브 영상 클로드한테 공부시키기</title>
+<meta name="description" content="클로드에 리드레이를 연결해 유튜브 영상을 읽게 하는 방법과 명령어">
+<meta property="og:title" content="유튜브 영상 클로드한테 공부시키기">
+<meta property="og:description" content="클로드에 리드레이를 연결해 유튜브 영상을 읽게 하는 방법과 명령어">
+<meta property="og:url" content="https://joony1478-cloud.github.io/ai.magician/scrolls/claude-youtube-readray/">
+<meta property="og:image" content="https://joony1478-cloud.github.io/ai.magician/scrolls/claude-youtube-readray/cover.png">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-4Regular.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-6SemiBold.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2) format("woff2")}
+:root{--paper:#fff;--card:#fff;--ink:#1f1f1f;--sub:#5f5e5a;--dim:#8e8d88;--line:#dcd9cf;--box:#efede6;--stamp:#f2e15b;--grid:rgba(31,31,31,.045)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:Paperlogy,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--paper)}
+::selection{background:var(--stamp)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+a{color:var(--ink);text-underline-offset:3px}
+main{max-width:520px;margin:0 auto;padding:16px 16px calc(56px + env(safe-area-inset-bottom))}
+.cover{display:block;width:100%;height:auto;aspect-ratio:16/10;border:1px solid var(--ink)}
+.art{display:block;width:100%;height:auto;margin:18px 0 6px;border:1px solid var(--ink)}
+.hi{margin-top:28px;font-size:16px;color:var(--sub)}
+h1{margin-top:6px;font-weight:800;font-size:clamp(28px,8vw,36px);line-height:1.3;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--stamp) 58%)}
+.lead{margin-top:16px;font-size:17px;color:var(--sub)}
+.lead b{color:var(--ink);font-weight:600}
+h2{margin:44px 0 12px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+h2+p{font-size:16px;color:var(--sub);margin-bottom:12px}
+ol.prep{list-style:none;display:grid;gap:8px}
+ol.prep li{display:flex;gap:12px;align-items:baseline;padding:14px 16px;background:var(--card);border:1px solid var(--line);font-size:16px}
+ol.prep li small{display:block;color:var(--sub);font-size:14px}
+.n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;font-weight:800;font-size:13px;background:var(--ink);color:#fff;transform:translateY(-1px)}
+.step{margin-top:20px;padding:22px 18px 18px;background:var(--card);border:1px solid var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.04em;padding:4px 10px;background:var(--stamp)}
+.badge i{width:10px;height:10px;display:inline-block;border:1.5px solid var(--ink)}
+.step h3{margin-top:12px;font-weight:800;font-size:22px;line-height:1.35;letter-spacing:-.02em}
+.step h3 small{display:block;font-size:14px;font-weight:600;color:var(--dim);letter-spacing:0}
+.step .sub{margin-top:4px;font-size:16px;color:var(--sub)}
+.step>p{margin-top:8px;font-size:16px}
+.shot{display:block;width:100%;height:auto;margin-top:14px;border:1px solid var(--line)}
+ol.do{list-style:none;margin-top:16px;display:grid;gap:10px}
+ol.do li{display:flex;gap:10px;align-items:baseline;font-size:16px}
+.lbl{margin-top:16px;font-weight:800;font-size:14px;color:var(--dim)}
+.copy{position:relative;margin-top:10px;background:var(--box);border:1px solid var(--line)}
+.copy pre{margin:0;padding:14px 14px 50px;font-family:ui-monospace,Consolas,"D2Coding",monospace;font-size:13.5px;line-height:1.65;white-space:pre-wrap;word-break:break-all}
+.copy pre.ko{font-family:inherit;font-size:15px;word-break:keep-all;overflow-wrap:anywhere}
+.copy button{position:absolute;right:8px;bottom:8px;appearance:none;border:1px solid var(--ink);background:#fff;font:800 13px Paperlogy,sans-serif;color:var(--ink);min-height:36px;padding:0 14px;cursor:pointer}
+.copy button.ok{background:var(--stamp)}
+.copy.line{display:flex;align-items:center}
+.copy.line pre{flex:1;min-width:0;padding:12px 10px 12px 14px;word-break:normal;overflow-wrap:anywhere}
+.copy.line button{position:static;flex:none;margin:6px}
+.k{font-family:Paperlogy,sans-serif;font-weight:600}
+.done{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line);font-size:16px;font-weight:600}
+.done::before{content:"✓ ";font-weight:800}
+.tip{margin-top:12px;font-size:14px;color:var(--dim)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:.9em;background:var(--box);padding:1px 5px}
+ul.chk{list-style:none;display:grid;gap:8px}
+ul.chk li{display:flex;align-items:baseline;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--line);font-size:16px}
+ul.chk li::before{content:"✓";flex:none;display:inline-grid;place-items:center;width:22px;height:22px;font-weight:800;font-size:13px;background:var(--stamp)}
+ul.warn{list-style:none;display:grid;gap:8px}
+ul.warn li{padding:12px 14px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--ink);font-size:16px}
+table.num{width:100%;margin-top:12px;border-collapse:collapse;font-size:15px}
+table.num td{padding:9px 0;border-bottom:1px dashed var(--line)}
+table.num td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.src{margin-top:28px;font-size:14px;color:var(--dim)}
+.bye{margin-top:32px;font-size:17px}
+.sign{margin-top:20px;font-weight:800;font-size:16px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:28px;min-height:56px;padding:0 20px;background:var(--stamp);border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+.cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+/* 비밀코드 100 */
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;position:sticky;top:0;z-index:2;padding:10px 0;background:var(--paper)}
+.pills button{appearance:none;border:1px solid var(--ink);background:#fff;font:600 14px Paperlogy,sans-serif;color:var(--ink);min-height:36px;padding:0 12px;cursor:pointer}
+.pills button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cat h3{margin-top:30px;font-weight:800;font-size:20px}
+.cat>p{font-size:15px;color:var(--sub)}
+.code{display:block;width:100%;text-align:left;margin-top:8px;padding:14px 14px 12px;background:var(--card);border:1px solid var(--line);font:inherit;color:inherit;cursor:pointer}
+.code:hover{border-color:var(--ink)}
+.code .top{display:flex;align-items:baseline;gap:8px}
+.code b{font-family:ui-monospace,Consolas,monospace;font-size:15px}
+.code .w{font-size:13px;color:var(--dim);flex:1}
+.code .c{font-weight:800;font-size:13px;border:1px solid var(--ink);padding:2px 8px}
+.code.ok .c{background:var(--stamp)}
+.code p{margin-top:6px;font-size:15px;color:var(--sub)}
+</style>
+</head>
+<body>
+<main>
+<img class="cover" src="cover.png" alt="픽셀 마법사와 유튜브 영상 클로드한테 공부시키기 제목">
+
+<p class="hi">안녕하세요 ai 술사 성준입니다.</p>
+<h1>유튜브 영상<br><em>클로드한테 공부시키기</em></h1>
+<p class="lead">나중에 보려고 저장만 해둔 영상,<br>결국 안 보게 되죠?</p><p class="lead">클로드에 <b>리드레이</b>를 연결하면 영상 속 말을 대신 읽어줘요.<br>제가 초간단으로 알려드릴게요.</p><img class="art" src="art.jpg" alt="주황색 큐브 마법사 옆 화면에서 빛이 나와 노트에 정리되는 장면"><h2>준비물</h2><ol class="prep"><li><span class="n">1</span><span>클로드 계정<small>무료 계정은 커넥터를 1개만 추가할 수 있어요.</small></span></li><li><span class="n">2</span><span>리드레이 계정<small>예전 이름은 릴리스AI예요. 무료로 가입할 수 있어요.</small></span></li></ol><section class="step"><span class="badge">STEP 1</span><h3>클로드에서 커넥터 열기</h3><p class="sub">설정 → 커넥터 → 커스텀 커넥터 추가를 눌러요.</p><img class="shot" src="step1.jpg" alt="리드레이 공식 문서의 클로드 연결 순서"><p class="done">이름과 주소를 적는 창이 뜨면 돼요.</p></section><section class="step"><span class="badge">STEP 2</span><h3>주소 붙여넣기</h3><p class="sub">이름은 Readray, 주소는 아래를 복사해요.</p><div class="copy line"><pre class="ko">https://mcp.readray.ai/mcp</pre><button type="button">복사</button></div><p class="tip">처음 연결할 때 권한을 골라요. 새 영상을 정리하려면 노트 만들기까지 허용해 주세요.</p><p class="done">연결을 누르고 리드레이에 로그인하면 끝이에요.</p></section><section class="step"><span class="badge">STEP 3</span><h3>유튜브 링크 주기</h3><p class="sub">링크만 바꿔서 붙여넣어요.</p><div class="copy"><pre class="ko">리드레이로 이 유튜브 영상을 읽고 핵심만 정리해줘. (영상 링크)
+
+- 영상에서 실제로 한 말만 쓰고, 없는 내용은 지어내지 마.
+- 핵심 3가지와 각각의 근거가 된 말을 같이 적어줘.
+- 영상을 읽지 못했으면 추측하지 말고 못 읽었다고 말해줘.</pre><button type="button">복사</button></div><p class="done">추측이 아니라 영상에서 한 말로 정리돼요.</p></section><section class="step"><span class="badge">STEP 4</span><h3>배운 걸 내 일에 쓰기</h3><p class="sub">요약에서 끝내지 말고 이어서 시켜요.</p><p class="lbl">마케팅 강의를 봤다면</p><div class="copy"><pre class="ko">방금 정리한 강의 내용대로 내 마케팅 전략을 짜줘.
+내 일: (예: 동네 카페)
+고객: (예: 근처 직장인)
+이번 주에 바로 할 일 3가지로 정리하고, 강의의 어떤 내용을 적용했는지도 적어줘.</pre><button type="button">복사</button></div><p class="lbl">디자인 강의를 봤다면</p><div class="copy"><pre class="ko">방금 정리한 디자인 원칙을 지켜서 (만들 것: 신메뉴 포스터)를 만들어줘. 어떤 원칙을 어디에 썼는지 짧게 알려줘.</pre><button type="button">복사</button></div><p class="lbl">해외 영상을 봤다면</p><div class="copy"><pre class="ko">이 영상을 읽고 한국어로 정리해줘. 어려운 말은 쉬운 예시로 바꿔줘. (영상 링크)</pre><button type="button">복사</button></div></section><h2>무료로 어디까지 되나요?</h2><p>리드레이 요금 안내 기준이에요.</p><table class="num"><tr><td>가입하면</td><td>500 크레딧</td></tr><tr><td>매일 접속하면</td><td>100 크레딧</td></tr><tr><td>30분 유튜브 요약</td><td>약 20~60 크레딧</td></tr><tr><td>17분 강연, 직접 해보니</td><td>19 크레딧</td></tr></table><p class="tip">2026년 12월 21일 기준이에요. 3시간이 넘는 영상은 유료 요금제부터 돼요.</p><h2>알아 두면 편해요</h2><ul class="chk"><li><span>영상 화면이 아니라 영상에서 한 말을 읽는 방식이에요</span></li><li><span>말이 거의 없는 영상은 정리할 내용도 적어요</span></li><li><span>중요한 내용은 원본 영상에서 한 번 더 확인하세요</span></li></ul>
+<p class="bye">궁금하신 점은 DM으로 편하게 물어봐 주세요 🪄</p>
+<p class="sign">From. ai 술사 | 성준</p>
+<a class="cta" href="../../">ai술사의 모든 꿀팁 확인하기!</a>
+</main>
+<script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){cp(b.parentNode.querySelector('pre').textContent,function(r){
+    b.textContent=r?'복사됨 ✓':'길게 눌러 복사';b.classList.toggle('ok',r);setTimeout(function(){b.textContent='복사';b.classList.remove('ok')},1600)})});
+});
+function cp(t,cb){function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();
+  var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(a);cb(r)}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){cb(true)},fb)}else fb();}
+
+</script>
+</body>
+</html>
