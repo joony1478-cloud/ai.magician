@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>클로드로 만든 게임, 영화처럼 바꾸는 프롬프트 6개</title>
+<meta name="description" content="클로드로 만든 우주선 게임 그래픽을 한 단계씩 업그레이드하는 복붙 프롬프트 6개">
+<meta property="og:title" content="클로드로 만든 게임, 영화처럼 바꾸는 프롬프트 6개">
+<meta property="og:description" content="클로드로 만든 우주선 게임 그래픽을 한 단계씩 업그레이드하는 복붙 프롬프트 6개">
+<meta property="og:url" content="https://joony1478-cloud.github.io/ai.magician/scrolls/claude-space-game-prompts/">
+<meta property="og:image" content="https://joony1478-cloud.github.io/ai.magician/scrolls/claude-space-game-prompts/art.jpg">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<style>@font-face{font-family:Paperlogy;font-weight:400;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-4Regular.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:600;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-6SemiBold.woff2) format("woff2")}
+@font-face{font-family:Paperlogy;font-weight:800;font-display:swap;src:url(https://cdn.jsdelivr.net/gh/fonts-archive/Paperlogy/Paperlogy-8ExtraBold.woff2) format("woff2")}
+:root{--paper:#fff;--card:#fff;--ink:#1f1f1f;--sub:#5f5e5a;--dim:#8e8d88;--line:#dcd9cf;--box:#efede6;--stamp:#f2e15b;--grid:rgba(31,31,31,.045)}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--paper);-webkit-text-size-adjust:100%}
+body{font-family:Paperlogy,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;color:var(--ink);line-height:1.6;word-break:keep-all;overflow-wrap:anywhere;
+  background:linear-gradient(var(--grid) 1px,transparent 1px) 0 0/22px 22px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) 0 0/22px 22px,var(--paper)}
+::selection{background:var(--stamp)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+main{max-width:520px;margin:0 auto;padding:16px 16px calc(56px + env(safe-area-inset-bottom))}
+.art{display:block;width:100%;height:auto;margin:18px 0 6px;border:1px solid var(--ink)}
+.hi{margin-top:28px;font-size:16px;color:var(--sub)}
+h1{margin-top:6px;font-weight:800;font-size:clamp(28px,8vw,36px);line-height:1.3;letter-spacing:-.03em}
+h1 em{font-style:normal;background:linear-gradient(transparent 58%,var(--stamp) 58%)}
+.lead{margin-top:16px;font-size:17px;color:var(--sub)}
+.lead b{color:var(--ink);font-weight:600}
+h2{margin:44px 0 12px;font-weight:800;font-size:22px;letter-spacing:-.02em}
+h2+p{font-size:16px;color:var(--sub);margin-bottom:12px}
+ol.prep{list-style:none;display:grid;gap:8px}
+ol.prep li{display:flex;gap:12px;align-items:baseline;padding:14px 16px;background:var(--card);border:1px solid var(--line);font-size:16px}
+ol.prep li small{display:block;color:var(--sub);font-size:14px}
+.n{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;font-weight:800;font-size:13px;background:var(--ink);color:#fff;transform:translateY(-1px)}
+.step{margin-top:20px;padding:22px 18px 18px;background:var(--card);border:1px solid var(--ink)}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.04em;padding:4px 10px;background:var(--stamp)}
+.term{display:inline-block;margin-left:6px;font-weight:800;font-size:13px;padding:3px 9px;border:1px solid var(--ink)}
+.step h3{margin-top:12px;font-weight:800;font-size:22px;line-height:1.35;letter-spacing:-.02em}
+.step .sub{margin-top:4px;font-size:16px;color:var(--sub)}
+.shot{display:block;width:72%;max-width:300px;height:auto;margin:16px auto 0;border:1px solid var(--ink)}
+.copy{position:relative;margin-top:14px;background:var(--box);border:1px solid var(--line)}
+.copy pre{margin:0;padding:14px 14px 54px;font-family:inherit;font-size:15px;line-height:1.65;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere}
+.copy button{position:absolute;right:8px;bottom:8px;appearance:none;border:1px solid var(--ink);background:#fff;font:800 13px Paperlogy,sans-serif;color:var(--ink);min-height:36px;padding:0 14px;cursor:pointer}
+.copy button.ok{background:var(--stamp)}
+.tip{margin-top:12px;font-size:14px;color:var(--dim)}
+ul.chk{list-style:none;display:grid;gap:8px}
+ul.chk li{display:flex;align-items:baseline;gap:10px;padding:12px 14px;background:var(--card);border:1px solid var(--line);font-size:16px}
+ul.chk li::before{content:"✓";flex:none;display:inline-grid;place-items:center;width:22px;height:22px;font-weight:800;font-size:13px;background:var(--stamp)}
+.bye{margin-top:32px;font-size:17px}
+.sign{margin-top:20px;font-weight:800;font-size:16px}
+.cta{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:28px;min-height:56px;padding:0 20px;background:var(--stamp);border:2px solid var(--ink);
+  box-shadow:5px 5px 0 var(--ink);color:var(--ink);font-weight:800;font-size:17px;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.cta:hover{transform:translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
+.cta:active{transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+</style>
+</head>
+<body>
+<main>
+<p class="hi">안녕하세요 ai 술사 성준입니다.</p>
+<h1>클로드로 만든 게임,<br><em>영화처럼 바꾸는 프롬프트 6개</em></h1>
+<p class="lead">"더 사실적으로 만들어줘"라고만 하면<br>결과가 크게 안 바뀌어요.</p>
+<p class="lead">대신 <b>그래픽 용어를 넣은 프롬프트 6개</b>를<br>순서대로 하나씩 넣어보세요.</p>
+<img class="art" src="art.jpg" alt="주황색 블록 캐릭터가 우주선 게임 화면을 업그레이드하는 장면">
+
+<h2>준비물</h2>
+<ol class="prep"><li><span class="n">1</span><span>클로드 코드 또는 클로드 채팅<small>채팅에서는 아티팩트로 바로 볼 수 있어요.</small></span></li></ol>
+<p class="tip">한 번에 다 넣지 말고, 하나 넣고 결과 보고 다음 걸 넣는 게 핵심이에요.</p>
+
+<section class="step"><span class="badge">STEP 0</span><span class="term">비포</span>
+<h3>기본 게임 만들기</h3><p class="sub">먼저 단순한 우주선 게임부터 만들어요.</p>
+<img class="shot" src="step_0.jpg" alt="회색 각진 소행성과 단순한 우주선이 있는 기본 게임 화면" loading="lazy" width="540" height="960">
+<div class="copy"><pre>Three.js로 index.html 한 파일짜리 세로(9:16) 우주 게임을 만들어줘.
+우주선이 화면 아래쪽에 있고, 카메라는 우주선 뒤를 따라가.
+소행성들이 앞에서 계속 날아오고, 우주선은 좌우로 부드럽게 피해 다녀.
+지금은 단순하게: 소행성은 회색 각진 도형, 배경은 남색 단색, 우주선은 원뿔+날개 상자.
+하단에 SHIELD 게이지 6칸과 속도(km/s) HUD를 넣어줘.</pre><button type="button">복사</button></div></section>
+
+<section class="step"><span class="badge">STEP 1</span><span class="term">Procedural Asteroids</span>
+<h3>절차적 소행성</h3><p class="sub">각진 도형이 크레이터 있는 울퉁불퉁한 바위로 바뀌어요.</p>
+<img class="shot" src="step_1.jpg" alt="울퉁불퉁한 소행성으로 바뀐 화면" loading="lazy" width="540" height="960">
+<div class="copy"><pre>소행성을 procedural geometry로 바꿔줘.
+고해상도 구(icosahedron detail 6)에 fbm 노이즈로 표면을 울퉁불퉁하게 변형하고,
+크고 작은 크레이터 10~16개를 파 넣어줘. 모양이 다른 소행성 8종을 만들어 섞어줘.</pre><button type="button">복사</button></div></section>
+
+<section class="step"><span class="badge">STEP 2</span><span class="term">PBR Materials</span>
+<h3>물리 기반 재질</h3><p class="sub">바위는 회갈색 돌, 우주선은 메탈 동체로 바뀌어요.</p>
+<img class="shot" src="step_2.jpg" alt="바위 재질과 메탈 우주선이 적용된 화면" loading="lazy" width="540" height="960">
+<div class="copy"><pre>PBR 재질을 적용해줘.
+소행성은 MeshStandardMaterial(roughness 0.9 이상)에 노이즈로 만든 vertex color로
+회갈색 얼룩, 크레이터 안쪽은 더 어둡게.
+우주선은 메탈 동체(metalness 0.85) + 어두운 날개 + 유리 조종석 + 주황 줄무늬로 디테일을 올리고,
+옆에서 들어오는 강한 태양광(키 라이트)과 반대편 푸른 림 라이트로 입체감을 줘.</pre><button type="button">복사</button></div></section>
+
+<section class="step"><span class="badge">STEP 3</span><span class="term">Nebula Sky</span>
+<h3>성운 하늘</h3><p class="sub">남색 단색 배경이 성운과 별, 거대한 가스 행성으로 바뀌어요.</p>
+<img class="shot" src="step_3.jpg" alt="보라색 성운과 가스 행성이 생긴 화면" loading="lazy" width="540" height="960">
+<div class="copy"><pre>배경을 셰이더로 만든 성운 하늘로 바꿔줘.
+fbm 노이즈로 보라·자홍·주황 성운과 수천 개의 별을 그리고,
+화면 위쪽에 거대한 가스 행성(줄무늬, 반쯤 그림자 진 초승달 조명, 가장자리 대기 빛)을 띄워줘.
+먼 소행성은 어두운 보라색 안개 속으로 사라지게 해줘.</pre><button type="button">복사</button></div></section>
+
+<section class="step"><span class="badge">STEP 4</span><span class="term">Emissive Engine + Bloom</span>
+<h3>엔진 발광 + 블룸</h3><p class="sub">엔진이 빛나고, 빛이 은은하게 번져요.</p>
+<img class="shot" src="step_4.jpg" alt="엔진에서 푸른 빛이 나는 화면" loading="lazy" width="540" height="960">
+<div class="copy"><pre>엔진에 발광(emissive) 효과를 넣어줘.
+노즐 안쪽은 하늘색으로 빛나고, 뒤로 푸른 불꽃이 깜빡이게.
+엔진 뒤에 포인트 라이트를 둬서 주변을 비추고,
+UnrealBloomPass로 빛 번짐을 넣어줘(너무 하얗게 날리지 않게 threshold 높게).
+톤매핑은 ACES Filmic.</pre><button type="button">복사</button></div></section>
+
+<section class="step"><span class="badge">STEP 5</span><span class="term">Debris Particles</span>
+<h3>파편 파티클</h3><p class="sub">작은 파편과 빛줄기가 스쳐 지나가며 속도감이 올라가요.</p>
+<img class="shot" src="step_5.jpg" alt="파편과 빛줄기가 스쳐 가는 화면" loading="lazy" width="540" height="960">
+<div class="copy"><pre>속도감을 올려줘.
+작은 돌 파편 수백 개(InstancedMesh)가 소행성보다 빠르게 스쳐 지나가고,
+가는 빛줄기(speed lines)가 카메라 쪽으로 쏟아지게 해줘.</pre><button type="button">복사</button></div></section>
+
+<section class="step"><span class="badge">STEP 6</span><span class="term">Motion Blur + Color Grading</span>
+<h3>모션 블러 + 색보정</h3><p class="sub">마지막으로 영화 같은 질감을 입혀요.</p>
+<img class="shot" src="step_6.jpg" alt="모션 블러와 색보정까지 들어간 완성 화면" loading="lazy" width="540" height="960">
+<div class="copy"><pre>영화처럼 마무리해줘.
+AfterimagePass로 모션 블러, 카메라에 아주 작은 흔들림, 시야각을 조금 넓게(70).
+마지막에 비네팅 + 살짝 색수차 + 필름 그레인 + 따뜻한 색보정 패스를 넣어줘.</pre><button type="button">복사</button></div></section>
+
+<p class="bye">이렇게 하면 클로드로 쉽게 게임/영상을 만들 수 있어요.<br>우주 게임 말고도 다양한 그래픽을 생성 가능하니 시도해보세요!</p>
+
+<p class="bye">궁금하신 점은 DM으로 편하게 물어봐 주세요 🪄</p>
+<p class="sign">From. ai 술사 | 성준</p>
+<a class="cta" href="../../">ai술사의 모든 꿀팁 확인하기!</a>
+</main>
+<script>
+document.querySelectorAll('.copy button').forEach(function(b){
+  b.addEventListener('click',function(){cp(b.parentNode.querySelector('pre').textContent,function(r){
+    b.textContent=r?'복사됨 ✓':'길게 눌러 복사';b.classList.toggle('ok',r);setTimeout(function(){b.textContent='복사';b.classList.remove('ok')},1600)})});
+});
+function cp(t,cb){function fb(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.cssText='position:fixed;top:0;opacity:0';document.body.appendChild(a);a.select();
+  var r=false;try{r=document.execCommand('copy')}catch(e){}document.body.removeChild(a);cb(r)}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(function(){cb(true)},fb)}else fb();}
+</script>
+</body>
+</html>
